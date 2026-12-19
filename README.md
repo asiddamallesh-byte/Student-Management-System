@@ -1,6 +1,6 @@
 # Student Management System
 
-A web-based Student Management System built using **Java, Spring Boot, and MongoDB**. It allows users to create, view, search, update, and delete student records through a simple web dashboard.
+A full-stack Student Management System built using **Java 21, Spring Boot, and MongoDB Atlas**. The application provides a responsive web dashboard and REST APIs to manage student records with complete CRUD functionality.
 
 ## Features
 
@@ -9,11 +9,12 @@ A web-based Student Management System built using **Java, Spring Boot, and Mongo
 - Search students by name, age, or email
 - Update existing student details
 - Delete student records
-- Input validation for student details
-- REST API with appropriate HTTP status codes
+- Input validation for student information
+- RESTful APIs with appropriate HTTP status codes
 - MongoDB Atlas database integration
 - Responsive web dashboard
 - Centralized exception handling
+- Automated unit and application context tests
 
 ## Technologies Used
 
@@ -22,54 +23,87 @@ A web-based Student Management System built using **Java, Spring Boot, and Mongo
 | Java 21 | Backend programming |
 | Spring Boot | Backend framework |
 | Spring Data MongoDB | Database integration |
-| MongoDB Atlas | Database |
+| MongoDB Atlas | Cloud database |
 | HTML | Frontend structure |
 | CSS | Frontend styling |
 | JavaScript | Frontend functionality |
-| Maven | Dependency management |
+| Maven | Build and dependency management |
+| JUnit and Mockito | Automated testing |
 
 ## Project Structure
 
 ```text
 studentmanagement/
 ├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/example/studentmanagement/
-│       │       ├── controller/
-│       │       ├── service/
-│       │       ├── repository/
-│       │       ├── model/
-│       │       ├── exception/
-│       │       └── StudentmanagementApplication.java
-│       └── resources/
-│           ├── static/
-│           │   └── index.html
-│           └── application.properties
+│   ├── main/
+│   │   ├── java/com/example/studentmanagement/
+│   │   │   ├── controller/
+│   │   │   ├── service/
+│   │   │   ├── repository/
+│   │   │   ├── model/
+│   │   │   ├── exception/
+│   │   │   └── StudentmanagementApplication.java
+│   │   └── resources/
+│   │       ├── static/
+│   │       │   └── index.html
+│   │       └── application.properties
+│   └── test/
+│       └── java/com/example/studentmanagement/
+├── mvnw
+├── mvnw.cmd
 ├── pom.xml
 └── README.md
 ```
 
 ## Prerequisites
 
-- Java 21
+- Java 21 or later
 - MongoDB Atlas account
-- Maven (or the included Maven Wrapper)
+- Git
 - VS Code or another Java IDE
+
+The project includes the Maven Wrapper, so a separate Maven installation is not required.
+
+## Configuration
+
+The application reads its MongoDB connection string from an environment variable.
+
+In `application.properties`:
+
+```properties
+spring.application.name=studentmanagement
+spring.mongodb.uri=${MONGODB_URI}
+```
+
+Set the environment variable in PowerShell:
+
+```powershell
+$env:MONGODB_URI="mongodb+srv://USERNAME:PASSWORD@YOUR_CLUSTER.mongodb.net/studentdb?retryWrites=true&w=majority"
+```
+
+Replace the placeholders with your own MongoDB Atlas credentials and cluster address.
+
+**Security:** Never commit database passwords, connection strings, or other credentials to GitHub.
 
 ## How to Run
 
-1. Clone or download this repository.
-2. Open the project in VS Code.
-3. Configure your MongoDB Atlas connection in `application.properties`.
-4. Make sure your database connection details are configured securely.
-5. Open the project terminal and run:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/asiddamallesh-byte/Student-Management-System.git
+```
+
+2. Open the project folder in VS Code.
+
+3. Configure the `MONGODB_URI` environment variable.
+
+4. Start the Spring Boot application:
 
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-6. Open your browser:
+5. Open the application in your browser:
 
 ```text
 http://localhost:8080/
@@ -79,39 +113,48 @@ http://localhost:8080/
 
 Base URL: `/students`
 
-| Method | Endpoint | Description |
+| HTTP Method | Endpoint | Description |
 |---|---|---|
 | POST | `/students` | Add a student |
-| GET | `/students` | Get all students |
-| GET | `/students/{id}` | Get a student by ID |
-| PUT | `/students/{id}` | Update a student |
+| GET | `/students` | Retrieve all students |
+| GET | `/students/{id}` | Retrieve a student by ID |
+| PUT | `/students/{id}` | Update student details |
 | DELETE | `/students/{id}` | Delete a student |
 
 ## Validation
 
-The application validates student information, including:
+The application validates student information:
 
 - Student name cannot be empty.
 - Email must have a valid format.
 - Age must be between 1 and 120.
 
-Invalid requests return HTTP 400 Bad Request.
+Invalid input is handled through centralized exception handling and returns appropriate HTTP error responses.
 
 ## Database
 
-The application uses MongoDB Atlas to store student records.
+The application uses MongoDB Atlas for cloud database storage.
 
-Database: `studentdb`
+- Database: `studentdb`
+- Collection: `students`
 
-Collection: `students`
+## Running Tests
+
+Run the automated test suite using:
+
+```powershell
+.\mvnw.cmd clean test
+```
+
+The project currently has **7 automated tests**, covering application context loading and student service operations.
 
 ## Future Improvements
 
 - User authentication and authorization
 - Pagination and sorting
-- Improved dashboard analytics
-- Deployment to a cloud platform
+- Dashboard analytics
+- Cloud deployment
 
 ## Author
 
-Developed as a Java Spring Boot project to practice backend development, REST APIs, database integration, and frontend-backend communication.
+Developed as a Java Spring Boot project to demonstrate practical skills in backend development, REST API design, MongoDB integration, automated testing, and frontend-backend communication.
