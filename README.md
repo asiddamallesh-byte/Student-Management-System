@@ -8,6 +8,10 @@ A full-stack Student Management System built using **Java 21, Spring Boot, and M
 
 **Note:** The free Render service may take a little time to wake up after inactivity.
 
+## Application Dashboard
+
+![Student Management System Dashboard](Screenshot%202026-12-20%20233151.png)
+
 ## Features
 
 - Add new student records
