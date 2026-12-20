@@ -2,6 +2,12 @@
 
 A full-stack Student Management System built using **Java 21, Spring Boot, and MongoDB Atlas**. The application provides a responsive web dashboard and REST APIs to manage student records with complete CRUD functionality.
 
+## Live Demo
+
+[Open Student Management System](https://student-management-system-qfee.onrender.com)
+
+**Note:** The free Render service may take a little time to wake up after inactivity.
+
 ## Features
 
 - Add new student records
@@ -153,7 +159,6 @@ The project currently has **7 automated tests**, covering application context lo
 - User authentication and authorization
 - Pagination and sorting
 - Dashboard analytics
-- Cloud deployment
 
 ## Author
 
